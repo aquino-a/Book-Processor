@@ -21,7 +21,7 @@ public class ChatGptServiceImpl extends AbstractAiService implements ChatGptServ
                 "\n" + //
                 "Title:\n%s";
     private static final String CATEGORY_PROMPT_FORMAT = "classify following text using %s, choose one number only:\n%s";
-    private static final String KOREAN_TRANSLATION_PROMPT_FORMAT = "Translate the following Japanese text into Korean while maintaining the original spacing and word count. translation only:\n%s";
+    private static final String KOREAN_TRANSLATION_PROMPT_FORMAT = "Translate the following Japanese text into Korean while maintaining the original spacing and word count. DO NOT RETURN ANYTHING EXCEPT THE TRANSLATED KOREAN TEXT:\n%s";
     
     private final String model;
 
@@ -50,6 +50,7 @@ public class ChatGptServiceImpl extends AbstractAiService implements ChatGptServ
         var root = objectMapper.createObjectNode();
 
         root.put("model", model);
+        root.put("reasoning_effort", "minimal");
 
         var messageArray = root.putArray("messages");
         var message = messageArray.addObject();
