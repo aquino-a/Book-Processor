@@ -50,7 +50,7 @@ public class ChatGptServiceImpl extends AbstractAiService implements ChatGptServ
         var root = objectMapper.createObjectNode();
 
         root.put("model", model);
-        root.put("reasoning_effort", "minimal");
+        root.put("reasoning_effort", "none");
 
         var messageArray = root.putArray("messages");
         var message = messageArray.addObject();
